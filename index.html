@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolidMau - Programa</title>
+  <meta name="description" content="SolidMau: programa de pago único. Pagá con Mercado Pago, PayPal o USDT.">
+  <style>
+    :root { --bg:#0d0f14; --card:#161a22; --text:#eef1f6; --muted:#9aa3b2; --accent:#00b4d8; --accent-2:#0077b6; --ok:#2ecc71; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header { padding:18px 24px; border-bottom:1px solid #1f2430; }
+    .logo { font-weight:800; font-size:1.3rem; } .logo span { color:var(--accent); }
+    .hero { text-align:center; padding:70px 20px 50px; background:radial-gradient(circle at top,#12324a 0%,var(--bg) 60%); }
+    .hero h1 { font-size:clamp(2rem,5vw,3.2rem); line-height:1.15; margin-bottom:16px; }
+    .sub { color:var(--muted); font-size:1.1rem; max-width:640px; margin:0 auto 28px; }
+    .price { font-size:2.4rem; font-weight:800; }
+    .price small { font-size:1rem; color:var(--muted); font-weight:400; }
+    section { max-width:960px; margin:0 auto; padding:50px 20px; }
+    h2 { font-size:1.7rem; margin-bottom:22px; text-align:center; }
+    .card { background:var(--card); border:1px solid #222937; border-radius:14px; padding:24px; margin:0 auto 18px; max-width:720px; }
+    .card h3 { font-size:1.1rem; margin-bottom:8px; }
+    .card p { color:var(--muted); }
+    .btn { display:inline-block; margin-top:12px; padding:14px 28px; border-radius:999px; text-decoration:none; color:#fff; font-weight:700; background:linear-gradient(135deg,var(--accent),var(--accent-2)); border:0; cursor:pointer; font-size:1rem; }
+    .btn.paypal { background:#ffc439; color:#111; }
+    .btn[disabled], .btn.oculto { display:none; }
+    .qr { background:#fff; display:inline-block; padding:10px; border-radius:10px; margin-top:12px; }
+    code { word-break:break-all; background:#0d0f14; padding:6px 8px; border-radius:6px; display:inline-block; margin-top:8px; font-size:.9rem; }
+    .note { color:var(--muted); font-size:.9rem; margin-top:10px; }
+    .pasos li { margin:8px 0 8px 22px; color:var(--muted); }
+    footer { text-align:center; color:var(--muted); font-size:.85rem; padding:30px 20px; border-top:1px solid #1f2430; }
+  </style>
+</head>
+<body>
+
+  <header><div class="logo">Solid<span>Mau</span></div></header>
+
+  <div class="hero">
+    <h1 id="titulo">SolidMau</h1>
+    <p class="sub" id="descripcion"></p>
+    <div class="price"><span id="precio"></span> <small>pago único</small></div>
+  </div>
+
+  <section>
+    <h2>Elegí cómo pagar</h2>
+
+    <div class="card">
+      <h3>USDT (red BEP20 / BNB Smart Chain)</h3>
+      <p>Enviá <b id="usdt-monto"></b> por la red <b>BEP20</b> a esta dirección. Otra red o un monto distinto no se puede confirmar.</p>
+      <div class="qr" id="qr-usdt"></div>
+      <div><code id="usdt-wallet"></code></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Después de pagar</h2>
+    <div class="card">
+      <ol class="pasos">
+        <li>Guardá el comprobante de pago (captura de pantalla). En USDT, copiá el <b>hash de la transacción</b>.</li>
+        <li>Escribile a <b id="telegram"></b> por Telegram con el comprobante, el hash si pagaste con USDT, y tu email de Google.</li>
+        <li>Te responde y te envía el programa por Telegram.</li>
+      </ol>
+      <p class="note">Las confirmaciones las hacemos a mano, así que puede demorar unas horas.</p>
+    </div>
+  </section>
+
+  <footer>SolidMau &middot; Pago único</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script>
+    // ==========================================================
+    //  CONFIGURACIÓN: editá solo esto.
+    //  Para cambiar el precio, el wallet o el Telegram, editá los valores de abajo.
+    // ==========================================================
+    var CONFIG = {
+      nombre: "SolidMau",
+      descripcion: "Archivos listos para usar, organizados y probados. Pagás una vez.",
+      precio: "USD 20",
+      montoUsdt: "20 USDT",
+      usdtWallet: "0x69e783f5c63b452e45afd3f3da5752eb554db060",
+      telegram: "@Sermau22"
+    };
+    // ==========================================================
+
+    function pintar() {
+      document.title = CONFIG.nombre + " - Programa";
+      document.getElementById("titulo").textContent = CONFIG.nombre;
+      document.getElementById("descripcion").textContent = CONFIG.descripcion;
+      document.getElementById("precio").textContent = CONFIG.precio;
+      document.getElementById("usdt-monto").textContent = CONFIG.montoUsdt;
+      document.getElementById("usdt-wallet").textContent = CONFIG.usdtWallet;
+      document.getElementById("telegram").textContent = CONFIG.telegram;
+      var qr = document.getElementById("qr-usdt");
+      qr.innerHTML = "";
+      new QRCode(qr, { text: CONFIG.usdtWallet, width: 200, height: 200 });
+    }
+    pintar();
+
+    // Datos editados desde admin.html (se guardan en Firebase). Si falla, queda lo de arriba.
+    firebase.initializeApp({
+      apiKey: "AIzaSyCsaXIDxX2r7fh1zPoPeylQ6pA4ksqUZt8",
+      authDomain: "solidmau-684e7.firebaseapp.com",
+      projectId: "solidmau-684e7",
+      storageBucket: "solidmau-684e7.firebasestorage.app",
+      messagingSenderId: "361776875847",
+      appId: "1:361776875847:web:bc6f905582bf06626ca462"
+    });
+    firebase.firestore().collection("solidmau").doc("config").get().then(function (doc) {
+      if (!doc.exists) return;
+      var d = doc.data();
+      ["nombre", "descripcion", "precio", "montoUsdt", "usdtWallet", "telegram"].forEach(function (k) {
+        if (d[k]) CONFIG[k] = d[k];
+      });
+      pintar();
+    }).catch(function () {});
+  </script>
+</body>
+</html>
