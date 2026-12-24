@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SolidMau - Programa</title>
-  <meta name="description" content="SolidMau: programa de pago único. Pagá con Mercado Pago, PayPal o USDT.">
+  <meta name="description" content="SolidMau: software de diseño 2D y 3D. Pago único con USDT.">
   <style>
     :root { --bg:#0d0f14; --card:#161a22; --text:#eef1f6; --muted:#9aa3b2; --accent:#00b4d8; --accent-2:#0077b6; --ok:#2ecc71; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -28,6 +28,10 @@
     code { word-break:break-all; background:#0d0f14; padding:6px 8px; border-radius:6px; display:inline-block; margin-top:8px; font-size:.9rem; }
     .note { color:var(--muted); font-size:.9rem; margin-top:10px; }
     .pasos li { margin:8px 0 8px 22px; color:var(--muted); }
+    .lista li { margin:6px 0 6px 22px; color:var(--muted); }
+    .card h4 { font-size:1rem; margin:14px 0 4px; }
+    .card dt { font-weight:700; margin-top:12px; }
+    .card dd { color:var(--muted); margin-left:0; }
     footer { text-align:center; color:var(--muted); font-size:.85rem; padding:30px 20px; border-top:1px solid #1f2430; }
   </style>
 </head>
@@ -40,6 +44,59 @@
     <p class="sub" id="descripcion"></p>
     <div class="price"><span id="precio"></span> <small>pago único</small></div>
   </div>
+
+  <section>
+    <h2>Requisitos</h2>
+    <div class="card">
+      <h3>Mínimos</h3>
+      <ul class="lista">
+        <li>Windows 11 de 64 bits</li>
+        <li>Procesador Intel o AMD x86-64</li>
+        <li>RAM: 16 GB o más</li>
+        <li>GPU con controladores certificados</li>
+        <li>SSD de 512 GB</li>
+      </ul>
+      <h3 style="margin-top:16px">Recomendado para trabajar cómodo</h3>
+      <ul class="lista">
+        <li>Windows 11 de 64 bits</li>
+        <li>Intel Core i7 o AMD Ryzen 7 en adelante</li>
+        <li>RAM de 32 GB</li>
+        <li>GPU RTX profesional</li>
+        <li>SSD NVMe de 1 TB</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Qué obtenés al pagar</h2>
+    <div class="card">
+      <p>Acceso inmediato a los archivos para descargar el programa, junto con el video de instalación. Además recibís la clave de activación por Telegram.</p>
+    </div>
+    <div class="card">
+      <h3>Datos importantes</h3>
+      <p>Si tenés una versión anterior, desinstalala por completo antes de instalar la nueva. La venta no incluye reembolsos ni soporte.</p>
+    </div>
+    <div class="card">
+      <h3>Aclaración</h3>
+      <p>SolidMau es un programa independiente. No está afiliado a SolidWorks ni a Dassault Systèmes.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Preguntas frecuentes</h2>
+    <div class="card">
+      <dl>
+        <dt>¿Por qué tiene un costo?</dt>
+        <dd>Para darte acceso inmediato a los archivos por un enlace privado, sin tener que buscarlos ni extraerlos.</dd>
+        <dt>¿Cómo se activa?</dt>
+        <dd>Te enviamos la clave de activación por Telegram después de tu pago.</dd>
+        <dt>¿Incluye clave o asistencia?</dt>
+        <dd>Sí, la clave se entrega por Telegram. No incluye soporte técnico. Se necesitan conocimientos básicos de Windows para instalarlo.</dd>
+        <dt>¿Cómo se recibe el producto?</dt>
+        <dd>Por enlace de descarga o por Telegram.</dd>
+      </dl>
+    </div>
+  </section>
 
   <section>
     <h2>Elegí cómo pagar</h2>
@@ -76,7 +133,7 @@
     // ==========================================================
     var CONFIG = {
       nombre: "SolidMau",
-      descripcion: "Archivos listos para usar, organizados y probados. Pagás una vez.",
+      descripcion: "Software de diseño 2D y 3D",
       precio: "USD 20",
       montoUsdt: "20 USDT",
       usdtWallet: "0x69e783f5c63b452e45afd3f3da5752eb554db060",
